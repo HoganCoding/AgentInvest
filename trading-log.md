@@ -4285,3 +4285,47 @@ Dùng đỉnh tham chiếu đã xác nhận ở lần kiểm tra CHÍNH 11-04 15
 **Kết luận:** Đây là lần routine tự động fire TRÙNG LẶP (lịch 15:30 ET) trong cùng ngày Black Friday rút gọn — thị trường đã đóng cửa sớm 13:00 ET nên không có phiên giao dịch mới nào phát sinh kể từ entry 13:04 ET hôm nay; mọi phân tích ở entry đó (MSFT breach -1,96%, không tái đề xuất; AAPL/PG/WMT an toàn; PG/WMT trên ngưỡng cảnh báo lãi, đề xuất chốt lời cũ vẫn chờ Hogan) vẫn còn nguyên giá trị, không lặp lại. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. **Không có đề xuất mới → không gửi PushNotification.** Routine tiếp theo có ý nghĩa: phiên đầy đủ đầu tuần sau (thứ Hai 2026-11-30).
 
 **Để duyệt (nếu có đề xuất cũ muốn xem lại):** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
+
+## 2026-11-30 ~13:04 ET (18:04 UTC) — Kiểm tra 13:00 ET core-8 (phiên đầy đủ đầu tuần, routine tự động, sync git): thị trường hồi phục tiếp (SPY +0,80%, QQQ +1,43%), WMT giảm lệch -2,60% không rõ tin xấu (có thể chốt lời sau khi vượt +21%), MSFT breach giữa phiên nhẹ hơn tuần trước — chưa ra quyết định (chờ 15:30 ET), không có đề xuất mới
+
+- **Sync đầu phiên:** `git fetch origin` + `git checkout -B main origin/main` — không có commit mới kể từ entry 11-27 15:40 ET. Không conflict.
+- **Core hiện 8 mã active** (không đổi, xác nhận qua `get_equity_positions`): MSFT 1,001980cp, AAPL 1,484973cp, PG 3,416927cp, WMT 4,545415cp, VOO 1,156525cp, VXUS 9,365746cp, SCHD 15,020016cp, VB 1,736545cp. TXN còn 0,009648cp lẻ (DRIP, không có stop, cấm mua lại tới 2026-12-20). Slot tech thứ 3 (TXN) và thứ 4 (QCOM) vẫn TRỐNG theo quyết định Hogan, chưa tới kỳ review (~2026-12-01, tức ngày mai).
+- `get_portfolio`: total value **$6.218,68**, cash/buying_power **$1.450,79** — không đổi so lần kiểm tra 11-27 (không phải tiền nạp mới; khoản nạp $300/tháng dự kiến ngày 1 (ngày mai) thường về sau 1-5 ngày làm việc, sẽ kiểm tra từ các lần tới trong 7 ngày đầu tháng 12).
+
+**Toàn vẹn stop dự phòng (bắt buộc mỗi lần kiểm tra):** `get_equity_orders` state=confirmed xác nhận **đủ 4/4 lệnh còn cần thiết**, không mã nào đổi mức — MSFT $438,30 (`6aeb4120`), AAPL $293,54 (`6aeb4121`), PG $135,96 (`6ad108b4`), WMT $103,17 (`6ad108b6`). Tất cả còn `confirmed`. Không thiếu mã nào → không cần báo khẩn.
+
+**Giá hiện tại (~18:04 UTC, ~13:04 ET) so đóng cửa chính thức 11-27:**
+| Mã | Giá hiện tại | Đóng cửa 11-27 | % hôm nay | Giá vốn TB | P&L% |
+|---|---|---|---|---|---|
+| MSFT | $491,45 | $492,85 | -0,28% | $509,97 | -3,63% |
+| AAPL | $354,55 | $358,54 | -1,11% | $328,95 | +7,78% |
+| PG | $172,92 | $172,86 | +0,03% | $147,23 | **+17,44%** |
+| WMT | $129,67 | $133,13 | **-2,60%** | $109,85 | **+18,04%** |
+| VOO | $674,915 | $669,79 | +0,77% | $692,87 | -2,59% |
+| VXUS | $80,175 | $79,52 | +0,82% | $85,60 | -6,34% |
+| SCHD | $35,54 | $35,67 | -0,36% | $33,36 | +6,54% |
+| VB | $288,26 | $287,08 | +0,41% | $288,77 | -0,18% |
+
+- **Benchmark:** SPY $734,155 (**+0,80%** so đóng cửa 11-27 $728,32), QQQ $660,29 (**+1,43%** so $650,99) — thị trường tiếp tục hồi phục đầu tuần, không có sự kiện tiêu cực chung. `get_earnings_calendar` xác nhận KHÔNG có KQKD nào của MSFT/AAPL/PG/WMT trong 7 ngày tới.
+- **WMT giảm lệch hẳn so benchmark và so các mã còn lại (-2,60% trong khi SPY/QQQ tăng, các ETF khác cũng tăng)** — đáng chú ý nhất hôm nay. `WebSearch` ("Walmart WMT stock news November 30 2026", "stock market today November 30 2026 Nasdaq S&P 500 retail consumer staples") KHÔNG tìm được bài viết xác định đúng ngày hôm nay hay tin xấu đặc thù Walmart (KQKD đã qua từ 11-19, không có catalyst mới). Nhiều khả năng là chốt lời/điều chỉnh kỹ thuật bình thường sau khi WMT vừa vượt mốc +21% P&L hôm 11-27 — chưa đủ cơ sở (không có tin xấu, chưa breach ngưỡng nào) để coi là tín hiệu cần hành động. Sẽ theo dõi tiếp ở lần kiểm tra CHÍNH 15:30 ET hôm nay và các lần tới.
+- `get_equity_historicals` 5-phút xác nhận: KHÔNG mã nào (MSFT/AAPL/PG/WMT) tạo đỉnh intraday mới hôm nay (cao nhất: MSFT $495,10 < đỉnh $559,15; AAPL $359,44 < đỉnh $360,83; PG $174,04 < đỉnh $174,56; WMT $133,00 < đỉnh $133,19) → không cần dời stop dự phòng.
+
+**Đỉnh tham chiếu & ngưỡng đóng cửa -10% (giá giữa phiên — chưa phải quyết định chính thức, chờ lần kiểm tra CHÍNH 15:30 ET):**
+
+| Mã | Đỉnh tham chiếu | Ngưỡng đóng cửa -10% | Giá hiện tại (~13:04 ET) | Đệm | Breach? |
+|---|---|---|---|---|---|
+| MSFT | $559,15 | $503,235 | $491,45 | **-2,34%** | **CÓ (giữa phiên) — nhẹ hơn mức đóng cửa 11-27 (-1,96%) khoảng 0,4 điểm %, vẫn trong dải dao động bình thường, chưa gần mốc -3%** |
+| AAPL | $360,83 | $324,747 | $354,55 | +9,18% | Không |
+| PG | $174,56 | $157,104 | $172,92 | +10,07% | Không |
+| WMT | $133,19 | $119,871 | $129,67 | +8,18% | Không |
+
+- **MSFT: đệm giữa phiên -2,34%, nhẹ hơn (xấu hơn) đóng cửa 11-27 (-1,96%) nhưng vẫn chưa gần mốc -3% đã tự đặt ra làm tiêu chí tái đề xuất, và đây chỉ là giá giữa phiên.** Theo đúng quy tắc CLAUDE.md ("không bán dựa trên giá giữa phiên"), KHÔNG ra quyết định ở lần kiểm tra này — chờ giá gần đóng cửa ở lần kiểm tra CHÍNH 15:30 ET.
+- AAPL/PG/WMT an toàn, đệm rộng (+8% đến +10%), không breach.
+
+**Chốt lời/khác — không lặp lại đề xuất cũ:**
+- PG +17,44%, WMT +18,04% — cả hai tiếp tục trong dải cảnh báo +15%-20% (WMT đã hạ nhẹ từ +21,21% hôm 11-27 do giảm hôm nay). Đề xuất chốt lời một phần WMT (11-02) và PG (13:04 ET 11-10) vẫn CHỜ Hogan — không lặp lại push.
+- Không khoản nạp mới (cash không đổi $1.450,79 so 11-27).
+
+**Kết luận:** Phiên đầu tuần đầy đủ, thị trường tiếp tục hồi phục (SPY +0,80%, QQQ +1,43%). WMT giảm lệch -2,60% so benchmark, đáng chú ý nhưng không tìm được tin xấu đặc thù qua WebSearch — nhiều khả năng chốt lời/điều chỉnh kỹ thuật sau khi vừa vượt +21% P&L, chưa đủ cơ sở hành động, sẽ theo dõi tiếp. MSFT vẫn breach ngưỡng đóng cửa -10% giữa phiên (đệm -2,34%) nhưng nhẹ hơn đóng cửa 11-27 và chưa gần mốc -3% — chưa ra quyết định, chờ lần kiểm tra CHÍNH 15:30 ET. AAPL/PG/WMT an toàn, không mã nào tạo đỉnh intraday mới nên không cần dời stop dự phòng. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. Không khoản nạp mới. PG/WMT tiếp tục trên ngưỡng cảnh báo lãi, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. **Không có đề xuất mới lần kiểm tra này (chưa tới thời điểm quyết định chính thức) → không gửi PushNotification.**
+
+**Để duyệt (nếu có đề xuất cũ muốn xem lại):** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
