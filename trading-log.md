@@ -4329,3 +4329,51 @@ Dùng đỉnh tham chiếu đã xác nhận ở lần kiểm tra CHÍNH 11-04 15
 **Kết luận:** Phiên đầu tuần đầy đủ, thị trường tiếp tục hồi phục (SPY +0,80%, QQQ +1,43%). WMT giảm lệch -2,60% so benchmark, đáng chú ý nhưng không tìm được tin xấu đặc thù qua WebSearch — nhiều khả năng chốt lời/điều chỉnh kỹ thuật sau khi vừa vượt +21% P&L, chưa đủ cơ sở hành động, sẽ theo dõi tiếp. MSFT vẫn breach ngưỡng đóng cửa -10% giữa phiên (đệm -2,34%) nhưng nhẹ hơn đóng cửa 11-27 và chưa gần mốc -3% — chưa ra quyết định, chờ lần kiểm tra CHÍNH 15:30 ET. AAPL/PG/WMT an toàn, không mã nào tạo đỉnh intraday mới nên không cần dời stop dự phòng. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. Không khoản nạp mới. PG/WMT tiếp tục trên ngưỡng cảnh báo lãi, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. **Không có đề xuất mới lần kiểm tra này (chưa tới thời điểm quyết định chính thức) → không gửi PushNotification.**
 
 **Để duyệt (nếu có đề xuất cũ muốn xem lại):** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
+
+
+## 2026-11-30 ~15:41 ET (20:41 UTC) — Kiểm tra CHÍNH 15:30 ET core-8: **MSFT breach đóng cửa -10% vượt mốc -3% tự đặt ra → TÁI ĐỀ XUẤT BÁN**, thị trường rally mạnh do chip (Broadcom/Micron) nhưng MSFT giảm ngược dòng vì lo ngại cloud margin/AI capex
+
+- **Sync đầu phiên:** `git fetch`/`git checkout -B main origin/main` — không có commit mới kể từ entry 13:04 ET hôm nay. Không conflict.
+- **Core hiện 8 mã active** (không đổi, xác nhận qua `get_equity_positions`): MSFT 1,00198cp, AAPL 1,484973cp, PG 3,416927cp, WMT 4,545415cp, VOO 1,156525cp, VXUS 9,365746cp, SCHD 15,020016cp, VB 1,736545cp. TXN còn 0,009648cp lẻ (DRIP, không có stop).
+- `get_portfolio`: total value **$6.221,49**, cash/buying_power **$1.450,79** — không đổi so 13:04 ET (không phải tiền nạp mới).
+
+**Toàn vẹn stop dự phòng (bắt buộc mỗi lần kiểm tra):** `get_equity_orders` state=confirmed xác nhận **đủ 4/4 lệnh**, không mã nào đổi mức — MSFT $438,30 (`6aeb4120`), AAPL $293,54 (`6aeb4121`), PG $135,96 (`6ad108b4`), WMT $103,17 (`6ad108b6`). Tất cả còn `confirmed`. Không thiếu mã nào → không cần báo khẩn.
+
+**Giá ~15:40 ET (gần đóng cửa, dùng làm cơ sở quyết định chính) so đóng cửa chính thức 11-27:**
+| Mã | Giá hiện tại | Đóng cửa 11-27 | % hôm nay | Giá vốn TB | P&L% |
+|---|---|---|---|---|---|
+| MSFT | $487,39 | $492,85 | **-1,11%** | $509,97 | **-4,43%** |
+| AAPL | $355,75 | $358,54 | -0,78% | $328,95 | +8,15% |
+| PG | $173,37 | $172,86 | +0,30% | $147,23 | **+17,75%** |
+| WMT | $130,45 | $133,13 | -2,01% | $109,85 | **+18,75%** |
+| VOO | $674,905 | $669,79 | +0,76% | $692,87 | -2,59% |
+| VXUS | $80,175 | $79,52 | +0,82% | $85,60 | -6,34% |
+| SCHD | $35,58 | $35,67 | -0,25% | $33,36 | +6,66% |
+| VB | $287,87 | $287,08 | +0,28% | $288,77 | -0,31% |
+
+- **Benchmark:** SPY $734,20 (**+0,81%** so $728,32), QQQ $659,62 (**+1,33%** so $650,99) — thị trường tiếp tục rally, nhưng lần này do **chip dẫn dắt (Broadcom/Micron)**, không phải rally đồng loạt mọi mã công nghệ. `get_equity_historicals` 5 phút cả phiên xác nhận KHÔNG mã nào (MSFT/AAPL/PG/WMT) tạo đỉnh intraday mới hôm nay (max: MSFT $495,87 < đỉnh $559,15; AAPL $359,44 < đỉnh $360,83; PG $174,04 < đỉnh $174,56; WMT $133,00 < đỉnh $133,19) → không cần dời stop dự phòng.
+- **MSFT giảm ngược dòng rõ rệt** (-1,11% trong khi QQQ +1,33%, lệch ~2,44 điểm %) — WebSearch ("Microsoft MSFT stock news November 30 2026", "Microsoft stock underperforms Nasdaq today monday") xác nhận: MSFT **tụt lại sau rally do chip dẫn dắt** hôm nay (tiêu đề Kalkine: "Software Giant Trails the Chip-Led Rally"), nguyên nhân nêu ra là nhà đầu tư lo ngại biên lợi nhuận cloud/chi tiêu AI capex, cạnh tranh từ Amazon, và tâm lý thận trọng trước báo cáo việc làm Mỹ 12/4. **Không có tin xấu nghiêm trọng đơn lẻ** (không KQKD bất ngờ, không kiện tụng, không mất CEO, không hạ bậc tín nhiệm) — không đạt tiêu chí thay mã theo CLAUDE.md. Tuy nhiên đây là lần đầu từ 11-20 mà MSFT giảm **trong khi thị trường/benchmark công nghệ tăng mạnh** (các lần breach trước đều là bán tháo đồng loạt, beta thuần) — gợi ý yếu tố xoay vòng/lo ngại riêng MSFT đang tăng thêm, không chỉ beta macro.
+
+**Đỉnh tham chiếu & ngưỡng đóng cửa -10% (quyết định CHÍNH thức của lần kiểm tra này):**
+
+| Mã | Đỉnh tham chiếu | Ngưỡng đóng cửa -10% | Giá ~15:40 ET | Đệm | Breach? |
+|---|---|---|---|---|---|
+| MSFT | $559,15 | $503,235 | $487,39 | **-3,15%** | **CÓ — vượt mốc -3% tự đặt ra lần đầu từ 11-20** |
+| AAPL | $360,83 | $324,747 | $355,75 | +9,55% | Không |
+| PG | $174,56 | $157,104 | $173,37 | +10,37% | Không |
+| WMT | $133,19 | $119,871 | $130,45 | +8,80% | Không |
+
+### ⚠️ TÁI ĐỀ XUẤT BÁN MSFT — breach ngưỡng đóng cửa -10%, đệm vượt mốc -3% tự đặt ra (tiêu chí xác lập ở entry 11-23/11-25: tái đề xuất khi đệm tại điểm quyết định chính vượt qua -3% một lần nữa)
+
+1. **Mã + hành động:** Bán toàn bộ **1 cổ phiếu MSFT** (lệnh market). Cần hủy lệnh stop dự phòng GTC `6aeb4120` @ $438,30 trước khi bán (1cp đang bị `shares_held_for_sells`, chỉ 0,00198cp lẻ `shares_available_for_sells`).
+2. **Lý do:** Giá $487,39 (~15:40 ET) ở dưới ngưỡng đóng cửa -10% từ đỉnh tham chiếu $559,15 (ngưỡng $503,235) — đệm **-3,15%**, lần đầu vượt qua mốc -3% tại điểm quyết định chính kể từ lần tái đề xuất 11-20 (đệm đã dao động -0,65% → -3,88% → cải thiện dần → -1,96%/-2,83%/-2,34% các phiên gần đây, luôn dưới -3% nên không tái đề xuất — hôm nay vượt lại qua ngưỡng tự đặt ra). Đây là lần breach rõ rệt nhất về tính chất riêng công ty: thị trường/QQQ tăng mạnh (+1,33%) do rally chip nhưng MSFT lại giảm (-1,11%), được truyền thông gán cho lo ngại biên lợi nhuận cloud/AI capex và cạnh tranh Amazon — không phải thuần beta macro như các lần trước, nhưng cũng chưa tới mức "tin xấu nghiêm trọng" (không KQKD/kiện tụng/mất CEO) nên không kích hoạt tiêu chí thay mã định kỳ, chỉ kích hoạt cơ chế stop theo giá đóng cửa.
+3. **Rủi ro chính:** (a) Hogan đã từ chối bán 1 lần (11-19, đệm -0,65%) và giữ nguyên qua nhiều lần breach tiếp theo kể cả đệm xấu hơn (-3,88% ngày 11-20) — khả năng Hogan tiếp tục muốn giữ; (b) Có thể bỏ lỡ hồi phục nếu đây chỉ là xoay vòng ngành ngắn hạn (software→chip) trước báo cáo việc làm 12/4, không phải xấu đi fundamentals MSFT thực sự; (c) P&L hiện **-4,43%** từ giá vốn $509,97 — lỗ vừa, chưa lớn; (d) Anti-churn: nếu bán, MSFT bị cấm mua lại 30 ngày — tech slot core-8 sẽ chỉ còn AAPL hoạt động (3/4 slot trống: QCOM cũ + TXN cũ + MSFT nếu bán), đúng lúc gần kỳ review ngày mai (~2026-12-01) nên có thể cân nhắc gộp vào quyết định thay mã luôn nếu Hogan muốn.
+4. **Mức cắt lỗ/chốt lời đề xuất:** Không áp dụng — đây là lệnh thoát theo đúng ngưỡng stop đã đặt, không phải lệnh mới.
+
+### Chốt lời/khác — không lặp lại đề xuất cũ
+- PG +17,75%, WMT +18,75% — cả hai tiếp tục trong dải cảnh báo +15%-20%. Đề xuất chốt lời một phần WMT (11-02) và PG (13:04 ET 11-10) vẫn CHỜ Hogan — không lặp lại push riêng.
+- Không khoản nạp mới (cash không đổi $1.450,79).
+
+**Kết luận:** Thị trường rally mạnh nhưng do chip dẫn dắt (Broadcom/Micron), không đồng loạt — MSFT giảm ngược dòng (-1,11% trong khi QQQ +1,33%) do lo ngại cloud margin/AI capex (không phải tin xấu nghiêm trọng đơn lẻ). **MSFT breach ngưỡng đóng cửa -10% với đệm -3,15%, lần đầu vượt mốc -3% tự đặt ra kể từ lần tái đề xuất 11-20 → TÁI ĐỀ XUẤT BÁN TOÀN BỘ 1CP, CẦN HOGAN DUYỆT.** AAPL/PG/WMT an toàn, không mã nào tạo đỉnh intraday mới, không cần dời stop dự phòng. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. Không khoản nạp mới. PG/WMT tiếp tục trên ngưỡng cảnh báo lãi, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. **Đã gửi PushNotification.**
+
+**Để duyệt:** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
