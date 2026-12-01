@@ -4377,3 +4377,59 @@ Dùng đỉnh tham chiếu đã xác nhận ở lần kiểm tra CHÍNH 11-04 15
 **Kết luận:** Thị trường rally mạnh nhưng do chip dẫn dắt (Broadcom/Micron), không đồng loạt — MSFT giảm ngược dòng (-1,11% trong khi QQQ +1,33%) do lo ngại cloud margin/AI capex (không phải tin xấu nghiêm trọng đơn lẻ). **MSFT breach ngưỡng đóng cửa -10% với đệm -3,15%, lần đầu vượt mốc -3% tự đặt ra kể từ lần tái đề xuất 11-20 → TÁI ĐỀ XUẤT BÁN TOÀN BỘ 1CP, CẦN HOGAN DUYỆT.** AAPL/PG/WMT an toàn, không mã nào tạo đỉnh intraday mới, không cần dời stop dự phòng. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. Không khoản nạp mới. PG/WMT tiếp tục trên ngưỡng cảnh báo lãi, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. **Đã gửi PushNotification.**
 
 **Để duyệt:** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
+
+## 2026-12-01 ~13:08 ET (18:08 UTC) — Kiểm tra 13:00 ET core-8 + Review tháng 12 (routine tự động, sync git): tiền nạp $300 đã về → đề xuất mua VB; rà soát tax-loss harvesting tháng 12 → KHÔNG đề xuất (đã lỗ thực hiện YTD); phát hiện day-trade ngừng giao dịch 6 phiên liên tiếp — cần Hogan quyết định
+
+- **Sync đầu phiên:** `git fetch origin main` — repo ở trạng thái HEAD detached khớp `origin/main` (do phiên trước), đã `git checkout -B main origin/main`. Không có commit mới kể từ entry "Kiểm tra CHÍNH 15:30 ET core-8 11-30" phía trên. Không conflict.
+- **Core hiện 8 mã active** (không đổi, xác nhận qua `get_equity_positions`): MSFT 1,001980cp, AAPL 1,484973cp, PG 3,416927cp, WMT 4,545415cp, VOO 1,156525cp, VXUS 9,365746cp, SCHD 15,020016cp, VB 1,736545cp. TXN còn 0,009648cp lẻ (DRIP, không có stop, cấm mua lại tới 2026-12-20). Slot tech thứ 3 (TXN) và thứ 4 (QCOM, cấm mua lại tới 2026-12-02) vẫn TRỐNG — **hôm nay là ngày mốc "~2026-12-01" mà quyết định 10-30 từng đặt ra là thời điểm có thể bắt đầu xem xét đề xuất mã thay thế cho slot QCOM** (xem phần "Quyết định cần Hogan" bên dưới).
+- `get_portfolio`: total value **$6.488,01**, cash/buying_power **$1.750,79** — tăng đúng **+$300,00** so lần kiểm tra gần nhất (11-30 15:41 ET: $1.450,79), không do bán/cổ tức → **khoản nạp định kỳ tháng 12 đã về và sẵn dùng** (`unsettled_funds`=0, `buying_power`=`cash`).
+
+**Toàn vẹn stop dự phòng (bắt buộc mỗi lần kiểm tra):** `get_equity_orders` state=confirmed xác nhận **đủ 4/4 lệnh**, không mã nào đổi mức — MSFT $438,30 (`6aeb4120`), AAPL $293,54 (`6aeb4121`), PG $135,96 (`6ad108b4`), WMT $103,17 (`6ad108b6`). Tất cả còn `confirmed`. Không thiếu mã nào → không cần báo khẩn.
+
+**Giá ~13:05 ET so đóng cửa chính thức 11-30:**
+| Mã | Giá hiện tại | Đóng cửa 11-30 | % hôm nay | Giá vốn TB | P&L% |
+|---|---|---|---|---|---|
+| MSFT | $475,01 | $487,20 | **-2,50%** | $509,97 | **-6,86%** |
+| AAPL | $349,87 | $354,00 | -1,17% | $328,95 | +6,40% |
+| PG | $171,36 | $172,96 | -0,93% | $147,23 | **+16,39%** |
+| WMT | $127,12 | $130,03 | **-2,24%** | $109,85 | **+15,73%** |
+| VOO | $678,90 | $672,84 | +0,90% | $692,87 | -2,02% |
+| VXUS | $80,74 | $80,08 | +0,82% | $85,60 | -5,68% |
+| SCHD | $35,42 | $35,44 | -0,06% | $33,36 | +6,17% |
+| VB | $289,21 | $287,02 | +0,76% | $288,77 | +0,15% |
+
+- **Benchmark:** SPY $738,63 (**+0,78%** so đóng cửa 11-30 $732,92), QQQ $667,46 (**+1,41%** so $658,15) — thị trường tăng nhưng **cả 4 mã tech/blue-chip đều giảm ngược dòng hôm nay** (hiện tượng mới, khác các lần trước chỉ MSFT lệch). `WebSearch` ("stock market today December 1 2026 Microsoft Walmart Apple Procter Gamble...", "Walmart WMT stock news December 1 2026") KHÔNG tìm được bài viết xác định đúng ngày hôm nay hay tin xấu đặc thù cho bất kỳ mã nào — nhiều khả năng là luân chuyển vốn sang nhóm khác đang kéo QQQ/SPY lên (không phải tin xấu công ty). `get_earnings_calendar` xác nhận KHÔNG có KQKD nào của MSFT/AAPL/PG/WMT trong 7 ngày tới.
+- **WMT giảm lệch 2 phiên liên tiếp** (-2,60% hôm 11-30, -2,24% hôm nay) không rõ tin xấu — đệm so ngưỡng đóng cửa -10% co hẹp từ +8,80% (11-30) xuống **+6,05%** (giữa phiên hôm nay), vẫn còn room khá rộng, chưa đáng lo nhưng cần theo dõi sát.
+- `get_equity_historicals` xác nhận KHÔNG mã nào tạo đỉnh intraday mới hôm nay (cả 4 đều giảm) → không cần dời stop dự phòng. Đỉnh tham chiếu không đổi: MSFT $559,15, AAPL $360,83, PG $174,56, WMT $133,19.
+
+**MSFT:** đệm giữa phiên theo ngưỡng đóng cửa -10% ($503,235) là **-5,62%** — tiếp tục breach rõ, xấu hơn mức đóng cửa 11-30 (-3,15%). Theo đúng quy tắc CLAUDE.md, KHÔNG dùng giá giữa phiên để quyết định — chờ giá đóng cửa ở lần kiểm tra CHÍNH 15:30 ET hôm nay. **Đề xuất TÁI ĐỀ XUẤT BÁN MSFT (gửi 11-30 15:41 ET) vẫn CHỜ Hogan quyết định** — không lặp lại push cho đề xuất cũ; nếu đóng cửa hôm nay vẫn breach sâu, lần 15:30 ET sẽ nhắc lại nhưng không tính là đề xuất mới.
+
+### A. Đề xuất mua ETF — tiền nạp định kỳ tháng 12 đã về (CHỈ cần Hogan duyệt 1 lần theo nguyên tắc đã thống nhất)
+1. **Mã + hành động:** Mua thêm **VB** (Vanguard Small-Cap ETF) giá trị **~$300** (fractional, ước ~1,037cp @ ~$289,21, số lượng chính xác tùy giá khớp lúc đặt lệnh).
+2. **Lý do:** Cash tăng đúng $300 không do bán/cổ tức → khoản nạp định kỳ ngày 1 hàng tháng (bắt đầu 2026-10-01) đã về. Theo CLAUDE.md, tiền nạp mới ưu tiên ETF core đang có giá trị thấp nhất trong 4 ETF: VB ~$502,23 < SCHD ~$531,98 < VXUS ~$756,19 < VOO ~$785,17 → chọn VB.
+3. **Rủi ro chính:** ETF core không có stop-loss tự động (chỉ đánh giá hàng tháng theo benchmark); VB (small/mid-cap Mỹ) biến động cao hơn VOO một chút. Khoản mua này đã được duyệt sẵn về nguyên tắc (quy tắc "tiền nạp mới → ETF core"), chỉ cần xác nhận 1 lần cho giao dịch cụ thể này.
+4. **Mức cắt lỗ/chốt lời:** Không áp dụng — ETF core không đặt stop-loss, chỉ đánh giá định kỳ hàng tháng so benchmark.
+
+### B. Tối ưu thuế tháng 12 (tax-loss harvesting, theo quy trình CLAUDE.md) → KHÔNG đề xuất giao dịch
+- `get_realized_pnl` (span=ytd, equity): **tổng lãi/lỗ đã chốt từ đầu năm = −$554,62** (lỗ thực hiện, không phải lãi) — bao gồm cả các lệnh core (QCOM −$48,51, TXN −$2,16...) và sandbox/day-trade.
+- **Kết luận:** Tax-loss harvesting dùng để BÁN LỖ bù LÃI đã chốt trong năm — nhưng tài khoản hiện đang **lỗ thực hiện ròng** (−$554,62), không có lãi đã chốt đáng kể cần bù trừ. Bán thêm MSFT (lỗ chưa chốt ~−$35,03, −6,86%) hoặc VXUS (~−$45,52, −5,68%) lúc này sẽ không mang lại lợi ích thuế bổ sung rõ ràng (khoản lỗ ròng đã vượt mức khấu trừ thu nhập thường $3.000/năm tiêu chuẩn), lại vi phạm nguyên tắc "hạn chế giao dịch phát sinh thuế không cần thiết" trong CLAUDE.md nếu không có lý do quản trị rủi ro khác. **→ Không đề xuất bán tax-loss harvesting lần review này.** (MSFT đang được xử lý riêng qua cơ chế stop đóng cửa -10%, không liên quan quyết định này.)
+- Tất cả tax lot MSFT/VXUS hiện đều `term: "st"` (ngắn hạn) — không có lợi ích chuyển sang thuế suất dài hạn để cân nhắc thêm lúc này.
+
+### C. Consolidate vốn tháng 12 (mục tiêu cố định $500/mã)
+- Giá trị hiện tại theo mã: MSFT ~$475,95 (**dưới target ~$24,05**), AAPL ~$519,59, PG ~$585,66, WMT ~$577,75, VOO ~$785,17, VXUS ~$756,19, SCHD ~$531,98, VB ~$502,23 (sau khi mua thêm $300 sẽ ~$802).
+- **MSFT là mã duy nhất dưới target $500, nhưng KHÔNG đề xuất mua thêm lúc này** — đang có đề xuất bán toàn bộ MSFT (breach stop đóng cửa -10%) còn chờ Hogan quyết định; mua thêm vào đúng lúc chờ quyết định thoát vị thế là không hợp lý. Sẽ xét lại sau khi đề xuất bán MSFT được quyết định.
+- Các mã còn lại đều đã ở trên target → không mua thêm, không bán bớt để cân bằng (đúng nguyên tắc tránh giao dịch phát sinh thuế không cần thiết).
+
+### D. Báo cáo hiệu suất 3 dòng (tích lũy từ mốc 2026-09-24)
+- **Core: +1,5% (+$76)** — gồm lãi/lỗ chưa chốt hiện tại trên 8 mã + TXN lẻ (≈+$126,76 theo cost-basis: giá hiện tại trừ giá vốn TB × số lượng) cộng lãi/lỗ đã chốt từ QCOM (−$48,51, 11-02) và TXN (−$2,16, 11-20), tính trên nền vốn mốc ban đầu ~$5.023,75 (core-10 lúc 09-24).
+- **Sandbox/Day-trade: -13,3% (-$72,73)** — gồm sandbox cũ 09-24→11-02 (−$44,00, KTOS+WULF) cộng day-trade 11-03→11-19 (−$28,73 theo `get_realized_pnl`, 13 phiên, 0 lệnh thắng rõ rệt/nhiều lệnh thua nhỏ), trên nền vốn mốc gốc $547,73. **Day-trade KHÔNG có giao dịch nào từ 11-20 đến nay** (xem mục E).
+- **VOO: -4,0%** — giá đóng cửa 09-24 $706,99 → giá hiện tại $678,90.
+- **Nhận xét:** Core vượt trội VOO khoảng 5,5 điểm % — chủ yếu nhờ PG (+16,39%)/WMT (+15,73%) tăng mạnh (dòng tiền trú ẩn blue-chip/tiêu dùng thiết yếu suốt tháng 11) và thoát kịp QCOM/TXN trước đợt bán tháo AI-trade giữa tháng 11, trong khi VOO (không có stop-loss, đúng theo quy tắc ETF) chịu nguyên đợt giảm đó. Sandbox/day-trade là phần kéo lùi hiệu suất tổng tài khoản rõ rệt nhất, và hiện đang ngừng hoạt động không rõ lý do.
+
+### E. ⚠️ Phát hiện cần Hogan quyết định — Day-trade ngừng giao dịch 6 phiên liên tiếp + slot tech trống đã tới mốc review
+1. **Day-trade ngừng hoạt động:** file `sandbox-YYYY-MM-DD.md` gần nhất là **2026-11-19** (phiên 13/20 theo kế hoạch đánh giá). Từ 11-20 đến nay (các phiên giao dịch 11-20, 23, 24, 25, 27 rút gọn, 30, và hôm nay 12-01 — tổng ~6 phiên đủ) **không có file ngày mới, không có lệnh day-trade nào** (`get_realized_pnl` xác nhận 0 lệnh realized liên quan day-trade từ 11-20 đến nay). Vốn day-trade (~$901, ước tính $945,07 gốc − $28,73+~ khoản khác) vẫn an toàn, xa ngưỡng dừng hẳn $700 — không phải circuit breaker kích hoạt, nhiều khả năng routine `/daytrade` đã ngừng được lên lịch hoặc gặp lỗi không xác định.
+2. **Mốc review slot tech thứ 4 (QCOM) đã tới (~2026-12-01, hôm nay):** theo quyết định 10-30, đây là thời điểm có thể bắt đầu xem xét đề xuất mã thay thế cho slot trống. Tuy nhiên đánh giá day-trade thực tế **chưa hoàn tất** (mới 13/20 phiên, dừng giữa chừng không rõ lý do) — chưa rõ Hogan có muốn: (a) tiếp tục chạy day-trade cho đủ 20 phiên trước khi quyết định, (b) kết thúc đánh giá ngay và trả 1-2 slot tech về core, hay (c) giữ nguyên hiện trạng thêm. **Routine này KHÔNG tự đề xuất mã thay thế lúc này** (quyết định mang tính định hướng danh mục, không chỉ là chọn mã kỹ thuật) — cần Hogan quyết định hướng trước, sau đó agent sẽ sàng lọc ≥2 lựa chọn thay thế nếu được yêu cầu.
+
+**Kết luận:** Thị trường tăng (SPY +0,78%, QQQ +1,41%) nhưng cả 4 mã tech/blue-chip core-8 đều giảm ngược dòng, không tìm được tin xấu đặc thù — WMT đáng chú ý nhất với 2 phiên lệch liên tiếp, đệm so ngưỡng -10% co về +6,05% (chưa đáng lo). MSFT tiếp tục breach giữa phiên (-5,62%), chờ quyết định tại lần kiểm tra CHÍNH 15:30 ET; đề xuất bán cũ (11-30) vẫn chờ Hogan. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. **Tiền nạp $300 đã về → đề xuất mua VB $300 (cần duyệt 1 lần).** Tax-loss harvesting tháng 12: **không đề xuất** (tài khoản đang lỗ thực hiện ròng YTD −$554,62, không có lãi cần bù). Consolidate: MSFT dưới target nhưng tạm hoãn mua thêm do đang chờ quyết định bán. **Phát hiện quan trọng: day-trade đã ngừng giao dịch từ 11-20 (6 phiên), và mốc xem xét lại slot tech trống (QCOM, ~12-01) đã tới nhưng đánh giá day-trade chưa hoàn tất — cần Hogan quyết định hướng đi tiếp theo.** PG/WMT tiếp tục trên ngưỡng cảnh báo lãi +15%, đề xuất chốt lời cũ (WMT 11-02, PG 11-10) vẫn chờ Hogan, không lặp lại push riêng. **Đã gửi PushNotification** (đề xuất mua ETF + phát hiện day-trade).
+
+**Để duyệt:** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
