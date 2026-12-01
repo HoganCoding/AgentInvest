@@ -4433,3 +4433,49 @@ Dùng đỉnh tham chiếu đã xác nhận ở lần kiểm tra CHÍNH 11-04 15
 **Kết luận:** Thị trường tăng (SPY +0,78%, QQQ +1,41%) nhưng cả 4 mã tech/blue-chip core-8 đều giảm ngược dòng, không tìm được tin xấu đặc thù — WMT đáng chú ý nhất với 2 phiên lệch liên tiếp, đệm so ngưỡng -10% co về +6,05% (chưa đáng lo). MSFT tiếp tục breach giữa phiên (-5,62%), chờ quyết định tại lần kiểm tra CHÍNH 15:30 ET; đề xuất bán cũ (11-30) vẫn chờ Hogan. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. **Tiền nạp $300 đã về → đề xuất mua VB $300 (cần duyệt 1 lần).** Tax-loss harvesting tháng 12: **không đề xuất** (tài khoản đang lỗ thực hiện ròng YTD −$554,62, không có lãi cần bù). Consolidate: MSFT dưới target nhưng tạm hoãn mua thêm do đang chờ quyết định bán. **Phát hiện quan trọng: day-trade đã ngừng giao dịch từ 11-20 (6 phiên), và mốc xem xét lại slot tech trống (QCOM, ~12-01) đã tới nhưng đánh giá day-trade chưa hoàn tất — cần Hogan quyết định hướng đi tiếp theo.** PG/WMT tiếp tục trên ngưỡng cảnh báo lãi +15%, đề xuất chốt lời cũ (WMT 11-02, PG 11-10) vẫn chờ Hogan, không lặp lại push riêng. **Đã gửi PushNotification** (đề xuất mua ETF + phát hiện day-trade).
 
 **Để duyệt:** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
+
+## 2026-12-01 ~15:41 ET (20:41 UTC) — Kiểm tra CHÍNH 15:30 ET core-8: MSFT breach đóng cửa -10% xấu đi rõ rệt (-5,31%, so -3,15% lúc đề xuất 11-30), 4/4 mã tech/blue-chip giảm ngược dòng ETF/benchmark — KHÔNG tái đề xuất mới (đề xuất bán MSFT 11-30 vẫn CHỜ Hogan, chỉ cập nhật mức độ nghiêm trọng), không gửi PushNotification
+
+- **Sync đầu phiên:** `git fetch origin main` — khớp `origin/main` (commit `7755fde`, entry 13:08 ET hôm nay). Không có commit mới. Không conflict.
+- **Core hiện 8 mã active** (không đổi, xác nhận qua `get_equity_positions`): MSFT 1,001980cp, AAPL 1,484973cp, PG 3,416927cp, WMT 4,545415cp, VOO 1,156525cp, VXUS 9,365746cp, SCHD 15,020016cp, VB 1,736545cp. TXN còn 0,009648cp lẻ (DRIP, không có stop, cấm mua lại tới 2026-12-20). Slot tech thứ 3 (TXN) và thứ 4 (QCOM) vẫn TRỐNG — quyết định hướng đi chờ Hogan (xem mục E, entry 13:08 ET hôm nay).
+- `get_portfolio`: total value **$6.493,92**, cash **$1.750,79**, buying_power **$1.750,79** — không đổi so lần kiểm tra 13:08 ET hôm nay (khoản nạp $300 đã phản ánh đầy đủ từ sáng; đề xuất mua VB $300 vẫn chờ Hogan duyệt, không lặp lại push). Lưu ý: `get_portfolio` lần này hiện thêm field `pending_deposits: $300` — không rõ là khoản mới hay chỉ hiển thị lại khoản đã về (cash/buying_power khớp nhau, không có unsettled_funds) — không ảnh hưởng quyết định, ghi nhận để theo dõi.
+
+**Toàn vẹn stop dự phòng (bắt buộc mỗi lần kiểm tra):** `get_equity_orders` state=confirmed xác nhận **đủ 4/4 lệnh**, không mã nào đổi mức — MSFT $438,30 (`6aeb4120`), AAPL $293,54 (`6aeb4121`), PG $135,96 (`6ad108b4`), WMT $103,17 (`6ad108b6`). Tất cả còn `confirmed`. Không thiếu mã nào → không cần báo khẩn.
+
+**Giá ~15:41 ET (gần đóng cửa, dùng làm cơ sở quyết định chính) so đóng cửa chính thức 11-30:**
+| Mã | Giá hiện tại | Đóng cửa 11-30 | % hôm nay | Giá vốn TB | P&L% |
+|---|---|---|---|---|---|
+| MSFT | $476,54 | $487,20 | **-2,19%** | $509,97 | **-6,56%** |
+| AAPL | $350,73 | $354,00 | -0,92% | $328,95 | +6,62% |
+| PG | $171,89 | $172,96 | -0,62% | $147,23 | **+16,75%** |
+| WMT | $127,21 | $130,03 | **-2,17%** | $109,85 | **+15,80%** |
+| VOO | $680,05 | $672,84 | +1,07% | $692,87 | -1,85% |
+| VXUS | $80,765 | $80,08 | +0,86% | $85,60 | -5,65% |
+| SCHD | $35,355 | $35,44 | -0,24% | $33,36 | +5,98% |
+| VB | $289,3251 | $287,02 | +0,80% | $288,77 | +0,19% |
+
+- **Benchmark:** SPY $739,78 (**+0,94%** so $732,92), QQQ $670,46 (**+1,87%** so $658,15) — thị trường tăng tiếp, nhưng **cả 4 mã tech/blue-chip core-8 (MSFT/AAPL/PG/WMT) đều giảm ngược dòng ngày thứ 2 liên tiếp**, trong khi cả 4 ETF core (VOO/VXUS/SCHD/VB) đều tăng cùng chiều benchmark — phân kỳ rõ giữa cổ phiếu lẻ và ETF, không phải phân kỳ tech-vs-blue-chip như trước. `WebSearch` ("stock market today December 1 2026 Nasdaq S&P 500 tech blue chip divergence", "Walmart WMT stock decline December 1 2026 news", "Microsoft MSFT stock news December 1 2026") KHÔNG tìm được bài viết xác định đúng ngày hôm nay hay tin xấu đặc thù cho MSFT/AAPL/PG/WMT — toàn kết quả cũ/không xác định ngày. `get_earnings_calendar` xác nhận KHÔNG có KQKD nào của MSFT/AAPL/PG/WMT trong 7 ngày tới. Không có cơ sở quy giảm giá hôm nay cho tin xấu công ty — nhiều khả năng tiếp tục là nhiễu/luân chuyển vốn ngắn hạn đã ghi nhận từ sáng.
+- `get_equity_historicals` 5-phút cả phiên xác nhận: **KHÔNG mã nào tạo đỉnh intraday mới hôm nay** (cao nhất: MSFT $484,92 < đỉnh $559,15; AAPL $351,72 < đỉnh $360,83; PG $172,94 < đỉnh $174,56; WMT $129,57 < đỉnh $133,19) → không cần dời stop dự phòng.
+
+**Đỉnh tham chiếu & ngưỡng đóng cửa -10% (quyết định CHÍNH thức của lần kiểm tra này):**
+
+| Mã | Đỉnh tham chiếu | Ngưỡng đóng cửa -10% | Giá ~15:41 ET | Đệm | Breach? |
+|---|---|---|---|---|---|
+| MSFT | $559,15 | $503,235 | $476,54 | **-5,31%** | **CÓ — xấu đi rõ rệt so 11-30 (-3,15%) và so sáng nay (-5,62%, cải thiện nhẹ trong phiên nhưng vẫn rất xấu so đóng cửa trước)** |
+| AAPL | $360,83 | $324,747 | $350,73 | +8,00% | Không |
+| PG | $174,56 | $157,104 | $171,89 | +9,41% | Không |
+| WMT | $133,19 | $119,871 | $127,21 | +6,12% | Không |
+
+### MSFT — KHÔNG tái đề xuất mới (đề xuất bán 11-30 vẫn CHỜ Hogan, chỉ cập nhật mức độ nghiêm trọng)
+- Đệm đóng cửa hôm nay **-5,31%**, xấu đi rõ rệt so với lúc đề xuất bán được đưa ra (11-30 15:41 ET: -3,15%) — đây là diễn biến **sau khi đề xuất đã gửi**, không phải một ngưỡng mới cần đề xuất riêng. Theo đúng thực hành đã áp dụng ở entry 13:08 ET hôm nay ("đề xuất tái đề xuất bán MSFT (gửi 11-30 15:41 ET) vẫn CHỜ Hogan quyết định — không lặp lại push cho đề xuất cũ"), **không tạo đề xuất mới / không gửi PushNotification lần này** — cùng một quyết định đang chờ, chỉ đang trở nên cấp thiết hơn.
+- Không có tin xấu đặc thù MSFT qua WebSearch; không KQKD trong 7 ngày tới. P&L hiện tại **-6,56%** (từ giá vốn $509,97), sâu hơn mức -4,43% lúc đề xuất 11-30.
+- **Hogan cần biết khi mở phiên mới:** đề xuất bán toàn bộ 1cp MSFT (giá ~$487,39 lúc đề xuất 11-30) hiện đã cũ về giá — nếu duyệt ở phiên mới, giá thực tế khớp sẽ là giá thị trường lúc đó (hiện ~$476,54, thấp hơn ~2,2% so giá lúc đề xuất), không phải giá đã nêu trong đề xuất gốc.
+- AAPL/PG/WMT an toàn, đệm dương (+6% đến +9,4%), không breach, không tạo đỉnh mới.
+
+### Chốt lời/khác — không lặp lại đề xuất cũ
+- PG +16,75%, WMT +15,80% — cả hai tiếp tục trên ngưỡng cảnh báo +15% (WMT co lại từ +18,75% hôm 11-30 do giảm 2 phiên liên tiếp). Đề xuất chốt lời một phần WMT (11-02) và PG (13:04 ET 11-10) vẫn CHỜ Hogan — không lặp lại push.
+- Không khoản nạp mới ngoài khoản $300 đã ghi nhận sáng nay (đề xuất mua VB vẫn chờ Hogan).
+
+**Kết luận:** Thị trường tiếp tục tăng (SPY +0,94%, QQQ +1,87%) nhưng cả 4 mã tech/blue-chip core-8 giảm ngược dòng phiên thứ 2 liên tiếp trong khi cả 4 ETF core tăng cùng benchmark — không tìm được tin xấu đặc thù mã nào qua WebSearch, không KQKD sắp tới. **MSFT breach ngưỡng đóng cửa -10% tại điểm quyết định chính với đệm -5,31%, xấu đi rõ rệt so lúc đề xuất bán 11-30 (-3,15%)** — đây là cùng một đề xuất đang chờ Hogan, không phải đề xuất mới, nên không lặp lại push, nhưng mức độ đã nghiêm trọng hơn đáng kể và cần Hogan xem xét sớm. AAPL/PG/WMT an toàn, không mã nào tạo đỉnh intraday mới nên không cần dời stop dự phòng. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. PG/WMT tiếp tục trên ngưỡng cảnh báo lãi +15%, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. Đề xuất mua VB $300 (tiền nạp định kỳ, 13:08 ET hôm nay) vẫn chờ duyệt. **Không có đề xuất MỚI lần kiểm tra này → không gửi PushNotification** (đề xuất bán MSFT và mua VB đều đã được thông báo ở các lần trước, vẫn đang chờ Hogan).
+
+**Để duyệt:** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
