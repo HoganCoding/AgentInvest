@@ -4478,4 +4478,35 @@ Dùng đỉnh tham chiếu đã xác nhận ở lần kiểm tra CHÍNH 11-04 15
 
 **Kết luận:** Thị trường tiếp tục tăng (SPY +0,94%, QQQ +1,87%) nhưng cả 4 mã tech/blue-chip core-8 giảm ngược dòng phiên thứ 2 liên tiếp trong khi cả 4 ETF core tăng cùng benchmark — không tìm được tin xấu đặc thù mã nào qua WebSearch, không KQKD sắp tới. **MSFT breach ngưỡng đóng cửa -10% tại điểm quyết định chính với đệm -5,31%, xấu đi rõ rệt so lúc đề xuất bán 11-30 (-3,15%)** — đây là cùng một đề xuất đang chờ Hogan, không phải đề xuất mới, nên không lặp lại push, nhưng mức độ đã nghiêm trọng hơn đáng kể và cần Hogan xem xét sớm. AAPL/PG/WMT an toàn, không mã nào tạo đỉnh intraday mới nên không cần dời stop dự phòng. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. PG/WMT tiếp tục trên ngưỡng cảnh báo lãi +15%, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. Đề xuất mua VB $300 (tiền nạp định kỳ, 13:08 ET hôm nay) vẫn chờ duyệt. **Không có đề xuất MỚI lần kiểm tra này → không gửi PushNotification** (đề xuất bán MSFT và mua VB đều đã được thông báo ở các lần trước, vẫn đang chờ Hogan).
 
+## 2026-12-02 ~13:04 ET (18:04 UTC) — Kiểm tra 13:00 ET core-8 (routine tự động, sync git): thị trường gần như đi ngang (SPY +0,22%, QQQ -0,25%), không mã nào biến động bất thường, không có tin mới — KHÔNG có đề xuất mới
+
+- **Sync đầu phiên:** `git fetch origin` + `git checkout -B main origin/main` — đã khớp `origin/main` (commit `fc36efe`, bao gồm entry 15:41 ET hôm qua). Không có commit mới kể từ đó. Không conflict.
+- **Core hiện 8 mã active** (không đổi, xác nhận qua `get_equity_positions`): MSFT 1,00198cp, AAPL 1,484973cp, PG 3,416927cp, WMT 4,545415cp, VOO 1,156525cp, VXUS 9,365746cp, SCHD 15,020016cp, VB 1,736545cp. TXN còn 0,009648cp lẻ (DRIP, không có stop, cấm mua lại tới 2026-12-20). Slot tech thứ 3 (TXN) và thứ 4 (QCOM) vẫn TRỐNG — hướng đi (tiếp tục đợi đủ 20 phiên day-trade hay kết thúc đánh giá sớm) vẫn đang chờ Hogan quyết định (xem mục E, entry 12-01 13:08 ET).
+- `get_portfolio`: total value **$6.516,93**, cash/buying_power **$1.750,79** — không đổi so lần kiểm tra gần nhất (12-01 15:41 ET: $1.750,79) → **không có khoản nạp mới** phát sinh thêm (khoản $300 tháng 12 đã ghi nhận hôm qua, đề xuất mua VB $300 vẫn chờ Hogan duyệt, không lặp lại push).
+
+**Toàn vẹn stop dự phòng (bắt buộc mỗi lần kiểm tra):** `get_equity_orders` state=confirmed xác nhận **đủ 4/4 lệnh**, không mã nào đổi mức — MSFT $438,30 (`6aeb4120`), AAPL $293,54 (`6aeb4121`), PG $135,96 (`6ad108b4`), WMT $103,17 (`6ad108b6`). Tất cả còn `confirmed`. Không thiếu mã nào → không cần báo khẩn.
+
+**Giá ~13:04 ET so đóng cửa chính thức 12-01:**
+| Mã | Giá hiện tại | Đóng cửa 12-01 | % hôm nay | Giá vốn TB | P&L% |
+|---|---|---|---|---|---|
+| MSFT | $474,68 | $475,46 | -0,16% | $509,97 | **-6,92%** |
+| AAPL | $351,42 | $351,19 | +0,06% | $328,95 | +6,83% |
+| PG | $174,11 | $172,02 | +1,22% | $147,23 | **+18,26%** |
+| WMT | $128,24 | $127,35 | +0,70% | $109,85 | **+16,75%** |
+| VOO | $680,86 | $679,33 | +0,23% | $692,87 | -1,73% |
+| VXUS | $81,09 | $80,76 | +0,41% | $85,60 | -5,27% |
+| SCHD | $35,695 | $35,33 | +1,03% | $33,36 | +7,00% |
+| VB | $290,795 | $289,00 | +0,62% | $288,77 | +0,70% |
+
+- **Benchmark:** SPY $740,69 (**+0,22%** so đóng cửa 12-01 $739,05), QQQ $668,31 (**-0,25%** so $670,01) — thị trường gần như đi ngang, không có sự kiện tiêu cực/tích cực chung rõ rệt. Không mã core nào biến động bất thường hôm nay (biên độ lớn nhất là PG +1,22%, SCHD +1,03% — bình thường, không cần WebSearch sâu cho các mã này). `WebSearch` ("Microsoft MSFT stock news December 2 2026", "stock market today December 2 2026 S&P 500 Nasdaq") không tìm được bài viết xác định đúng ngày hôm nay — không có tin xấu đặc thù MSFT hay mã nào khác được xác nhận. `get_earnings_calendar` xác nhận KHÔNG có KQKD nào của MSFT/AAPL/PG/WMT trong 7 ngày tới.
+- Không mã nào (MSFT/AAPL/PG/WMT) tạo đỉnh mới hôm nay (giá hiện tại đều thấp hơn đỉnh tham chiếu đã ghi: MSFT $559,15, AAPL $360,83, PG $174,56, WMT $133,19) → không cần dời stop dự phòng.
+
+**MSFT:** đệm so ngưỡng đóng cửa -10% ($503,235) giữa phiên hôm nay là **-5,66%** — tiếp tục breach, xấu nhẹ hơn mức đóng cửa 12-01 (-5,31%) nhưng là giá giữa phiên, không dùng để quyết định (lần kiểm tra CHÍNH 15:30 ET mới là điểm quyết định). **Đề xuất TÁI ĐỀ XUẤT BÁN MSFT (gửi 11-30 15:41 ET) vẫn CHỜ Hogan quyết định** — không lặp lại push cho đề xuất cũ.
+
+**Chốt lời/khác — không lặp lại đề xuất cũ:** PG +18,26% (tăng tiếp từ +16,75% hôm qua), WMT +16,75% — cả hai tiếp tục trên ngưỡng cảnh báo +15%. Đề xuất chốt lời một phần WMT (11-02) và PG (13:04 ET 11-10) vẫn CHỜ Hogan — không lặp lại push.
+
+**Kết luận:** Thị trường gần như đi ngang (SPY +0,22%, QQQ -0,25%), không mã core nào biến động bất thường, không tin tức mới qua WebSearch, không KQKD sắp tới. MSFT tiếp tục breach ngưỡng đóng cửa -10% giữa phiên (đệm -5,66%) — đề xuất bán cũ (11-30) vẫn chờ quyết định tại lần kiểm tra CHÍNH 15:30 ET hôm nay. AAPL/PG/WMT an toàn, không mã nào tạo đỉnh mới nên không cần dời stop dự phòng. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. Không có khoản nạp mới ngoài khoản đã ghi nhận. PG/WMT tiếp tục trên ngưỡng cảnh báo lãi, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. Đề xuất mua VB $300 vẫn chờ duyệt. **Không có đề xuất mới lần kiểm tra này → không gửi PushNotification.**
+
+**Để duyệt (nếu có đề xuất cũ muốn xem lại):** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
+
 **Để duyệt:** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
