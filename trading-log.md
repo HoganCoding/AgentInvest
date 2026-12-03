@@ -4579,3 +4579,49 @@ Dùng đỉnh tham chiếu đã xác nhận ở lần kiểm tra CHÍNH 11-04 15
 **Kết luận:** Bán tháo công nghệ lan rộng hôm nay do lo ngại capex/free cash flow AI (đặc biệt MSFT) cộng tâm lý risk-off từ phiên điều trần Nvidia và bitcoin giảm — cùng chủ đề đã biết, không phải tin xấu đặc thù mới, không đạt tiêu chí thay mã theo CLAUDE.md. MSFT tiếp tục breach ngưỡng đóng cửa -10% với đệm xấu đi giữa phiên (-6,94%), nhưng quyết định CHÍNH thức dành cho lần kiểm tra CHÍNH 15:30 ET hôm nay dựa trên giá đóng cửa — đề xuất bán cũ (11-30) vẫn chờ Hogan, không tái đề xuất ở lần 13:00 ET này. AAPL/PG/WMT an toàn, không mã nào tạo đỉnh mới nên không cần dời stop dự phòng. Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. Không có khoản nạp mới. PG/WMT tiếp tục trên ngưỡng cảnh báo lãi, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. Đề xuất mua VB $300 và phát hiện day-trade ngừng giao dịch (entry 12-01) vẫn chờ Hogan. **Không có đề xuất mới lần kiểm tra này → không gửi PushNotification.**
 
 **Để duyệt (nếu có đề xuất cũ muốn xem lại):** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
+
+## 2026-12-03 ~15:41 ET (20:41 UTC) — Kiểm tra CHÍNH 15:30 ET core-8: MSFT breach đóng cửa -10% xấu đi rõ rệt (-7,12%, mức sâu nhất kể từ đề xuất bán 11-30) — KHÔNG tái đề xuất mới (đề xuất bán 11-30 vẫn CHỜ Hogan), không gửi PushNotification
+
+- **Sync đầu phiên:** `git fetch origin` — khớp `origin/main` (commit `ac743b0`, entry 13:04 ET hôm nay). Không có commit mới. Không conflict.
+- **Core hiện 8 mã active** (không đổi, xác nhận qua `get_equity_positions`): MSFT 1,001980cp, AAPL 1,484973cp, PG 3,416927cp, WMT 4,545415cp, VOO 1,156525cp, VXUS 9,365746cp, SCHD 15,020016cp, VB 1,736545cp. TXN còn 0,009648cp lẻ (DRIP, không có stop, cấm mua lại tới 2026-12-20). Slot tech thứ 3 (TXN) và thứ 4 (QCOM) vẫn TRỐNG — hướng đi vẫn chờ Hogan quyết định (mục E, entry 12-01 13:08 ET).
+- `get_portfolio`: total value **$6.493,28**, cash/buying_power **$1.750,79** — không đổi so lần kiểm tra 13:04 ET hôm nay → không có khoản nạp mới ngoài khoản tháng 12 đã ghi nhận 12-01. Đề xuất mua VB $300 (12-01) vẫn chờ Hogan duyệt, không lặp lại push.
+
+**Toàn vẹn stop dự phòng (bắt buộc mỗi lần kiểm tra):** `get_equity_orders` state=confirmed xác nhận **đủ 4/4 lệnh**, không mã nào đổi mức — MSFT $438,30 (`6aeb4120`), AAPL $293,54 (`6aeb4121`), PG $135,96 (`6ad108b4`), WMT $103,17 (`6ad108b6`). Tất cả còn `confirmed`. Không thiếu mã nào → không cần báo khẩn.
+
+**Giá ~15:41 ET (gần đóng cửa, dùng làm cơ sở quyết định chính) so đóng cửa chính thức 12-02:**
+| Mã | Giá hiện tại | Đóng cửa 12-02 | % hôm nay | Giá vốn TB | P&L% |
+|---|---|---|---|---|---|
+| MSFT | $467,41 | $476,54 | -1,92% | $509,97 | **-8,34%** |
+| AAPL | $346,10 | $350,95 | -1,38% | $328,95 | +5,21% |
+| PG | $174,87 | $174,32 | +0,32% | $147,23 | **+18,78%** |
+| WMT | $126,065 | $126,64 | -0,46% | $109,85 | **+14,76%** |
+| VOO | $679,11 | $679,17 | -0,01% | $692,87 | -1,99% |
+| VXUS | $81,28 | $81,06 | +0,27% | $85,60 | -5,05% |
+| SCHD | $35,525 | $35,60 | -0,21% | $33,36 | +6,49% |
+| VB | $291,775 | $290,18 | +0,55% | $288,77 | +1,04% |
+
+- **Benchmark:** SPY $738,78 (**-0,01%** so đóng cửa 12-02 $738,86), QQQ $671,95 (**+0,85%** so $666,26) — chỉ số chung gần như đi ngang/nhẹ tăng (phân kỳ nội bộ do nhóm "Magnificent" lớn giảm kéo SPY xuống, nhóm khác kéo QQQ lên — cùng chủ đề đã ghi nhận ở entry 13:04 ET hôm nay), nhưng MSFT/AAPL cá nhân tiếp tục giảm sâu hơn cả hai benchmark. `WebSearch` ("Microsoft MSFT stock December 3 2026 news capex selloff") không tìm được bài viết xác định đúng ngày hôm nay hay tin xấu đặc thù mới (fraud/kiện tụng/mất CEO) — chỉ có các bài cũ về 2 lần MSFT giảm vì capex AI hồi tháng 1 và tháng 4/2026, không liên quan hôm nay. `get_earnings_calendar` đã xác nhận ở entry 13:04 ET hôm nay: KHÔNG có KQKD nào của MSFT/AAPL/PG/WMT trong 7 ngày tới. Không có cơ sở tin xấu đặc thù công ty — tiếp tục là bán tháo lan rộng theo chủ đề lo ngại capex/FCF AI + tâm lý risk-off (điều trần Nvidia, bitcoin giảm) đã biết, không đạt tiêu chí thay mã theo CLAUDE.md.
+- `get_equity_historicals` 5-phút cả phiên (14:30-20:45 UTC) xác nhận: **PG tạo đỉnh intraday mới rất nhỏ hôm nay ($175,04, từ $174,56, +0,28%)** — cập nhật đỉnh tham chiếu dùng cho ngưỡng đóng cửa -10% lên $157,536 (ngầm theo quy tắc). Mức tăng không đáng kể, cùng kiểu Hogan đã nhiều lần từ chối dời stop dự phòng trên sàn cho các đỉnh nhỏ tương tự (PG +0,28%/+0,68%/+1,66%, WMT +1,96%/+2,58% các lần trước) → **KHÔNG đề xuất dời stop dự phòng PG lần này**, chỉ cập nhật ngưỡng ngầm. MSFT/AAPL/WMT không tạo đỉnh mới hôm nay (cao nhất hôm nay: MSFT $470,21 < đỉnh $559,15; AAPL $349,45 < đỉnh $360,83; WMT $126,63 < đỉnh $133,19).
+
+**Đỉnh tham chiếu & ngưỡng đóng cửa -10% (quyết định CHÍNH thức của lần kiểm tra này):**
+
+| Mã | Đỉnh tham chiếu | Ngưỡng đóng cửa -10% | Giá ~15:41 ET | Đệm | Breach? |
+|---|---|---|---|---|---|
+| MSFT | $559,15 | $503,235 | $467,41 | **-7,12%** | **CÓ — xấu đi rõ rệt, mức sâu nhất kể từ lần đề xuất bán 11-30 (trước đó: 12-02 đóng cửa -5,20%, 12-03 giữa phiên sáng -6,94%)** |
+| AAPL | $360,83 | $324,747 | $346,10 | +6,58% | Không |
+| PG | $175,04 (đỉnh mới hôm nay) | $157,536 | $174,87 | +11,00% | Không |
+| WMT | $133,19 | $119,871 | $126,065 | +5,17% | Không |
+
+### MSFT — KHÔNG tái đề xuất mới (đề xuất bán 11-30 vẫn CHỜ Hogan, chỉ cập nhật mức độ nghiêm trọng — đây là mức sâu nhất từ trước tới nay)
+- Đệm đóng cửa hôm nay **-7,12%**, xấu đi rõ rệt so với đóng cửa 12-02 (-5,20%) và là mức sâu nhất ghi nhận được kể từ khi đề xuất bán được gửi (11-30: -3,15%). Theo đúng thực hành nhất quán đã áp dụng từ 12-01 đến nay ("đây là diễn biến sau khi đề xuất đã gửi, không phải một ngưỡng mới cần đề xuất riêng"), **không tạo đề xuất mới / không gửi PushNotification lần này** — vẫn là cùng một quyết định đang chờ Hogan, chỉ đang trở nên cấp thiết hơn đáng kể.
+- Không có tin xấu đặc thù MSFT qua WebSearch; không KQKD trong 7 ngày tới — nguyên nhân vẫn là bán tháo công nghệ lan rộng do lo ngại capex/FCF AI + điều trần Nvidia/bitcoin giảm. P&L hiện tại **-8,34%** (từ giá vốn $509,97), sâu hơn đáng kể mức -4,43% lúc đề xuất 11-30.
+- **Hogan cần biết khi mở phiên mới:** đề xuất bán toàn bộ 1cp MSFT (giá ~$487,39 lúc đề xuất 11-30) hiện đã cũ về giá — nếu duyệt ở phiên mới, giá thực tế khớp sẽ là giá thị trường lúc đó (hiện ~$467,41, thấp hơn ~4,1% so giá lúc đề xuất gốc), không phải giá đã nêu trong đề xuất gốc. Khoảng cách giá tiếp tục nới rộng mỗi ngày đề xuất chưa được quyết định.
+- AAPL/PG/WMT an toàn, đệm dương (+5,2% đến +11,0%), không breach.
+
+### Chốt lời/khác — không lặp lại đề xuất cũ
+- PG +18,78% (tăng tiếp từ +18,24% hôm qua, vừa tạo đỉnh mới), WMT +14,76% (tụt nhẹ dưới ngưỡng +15%, không phải cảnh báo mới) — cả hai vẫn trong vùng đã ghi nhận. Đề xuất chốt lời một phần WMT (11-02) và PG (13:04 ET 11-10) vẫn CHỜ Hogan — không lặp lại push.
+- Không khoản nạp mới. Đề xuất mua VB $300 (12-01) vẫn chờ duyệt.
+
+**Kết luận:** Bán tháo công nghệ lan rộng tiếp diễn tới cuối phiên (SPY -0,01%, QQQ +0,85% — chỉ số chung gần ngang nhưng MSFT/AAPL cá nhân giảm sâu hơn hẳn), không tìm được tin xấu đặc thù mã nào qua WebSearch, không KQKD sắp tới — không đạt tiêu chí thay mã theo CLAUDE.md. **MSFT breach ngưỡng đóng cửa -10% tại điểm quyết định chính với đệm -7,12%, mức sâu nhất kể từ lần đề xuất bán 11-30** — đây là cùng một đề xuất đang chờ Hogan, không phải đề xuất mới, nên không lặp lại push, nhưng mức độ đã nghiêm trọng hơn đáng kể và cần Hogan xem xét sớm. AAPL/WMT an toàn, không mã nào tạo đỉnh mới; PG tạo đỉnh intraday mới rất nhỏ (+0,28%, cập nhật ngưỡng ngầm, không đề xuất dời stop dự phòng theo đúng thực hành đã được Hogan xác nhận trước đây cho các đỉnh nhỏ tương tự). Toàn vẹn 4/4 stop dự phòng xác nhận đầy đủ. Không có khoản nạp mới. PG/WMT tiếp tục quanh ngưỡng cảnh báo lãi, đề xuất chốt lời cũ vẫn chờ Hogan, không lặp lại push. Đề xuất mua VB $300 và phát hiện day-trade ngừng giao dịch + quyết định hướng slot tech trống (entry 12-01 13:08 ET) vẫn chờ Hogan. **Không có đề xuất mới lần kiểm tra này → không gửi PushNotification.**
+
+**Để duyệt (nếu có đề xuất cũ muốn xem lại):** Hogan mở phiên MỚI (Claude Code trên PC, hoặc Claude app → Code → phiên mới trên repo HoganCoding/AgentInvest có kết nối Robinhood) và gõ "duyệt đề xuất mới nhất". Phiên routine này KHÔNG có quyền đặt lệnh.
