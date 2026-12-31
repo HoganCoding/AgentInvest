@@ -4717,3 +4717,13 @@ Dùng đỉnh tham chiếu đã xác nhận ở lần kiểm tra CHÍNH 11-04 15
 - **DRIP tháng 12:** SCHD +0,125204cp, VXUS +0,184333cp, VOO +0,003475cp, VB +0,006601cp.
 - **Lãi/lỗ đã chốt YTD:** −$628,61. **Đính chính entry 12-01 mục B:** khoản lỗ này CHƯA vượt mức khấu trừ $3.000/năm (entry cũ ghi sai là đã vượt).
 - **Còn chờ Hogan:** mua VB ~$300 (tiền nạp tháng 12), hướng đi day-trade (dừng ở 13/20 phiên), các slot tech trống (nay là 3: QCOM, TXN, MSFT), chốt lời một phần PG/WMT. Không đặt lệnh nào trong phiên này.
+
+## 2026-12-31 ~09:36 ET (14:36 UTC) — ĐÓNG CHIẾN LƯỢC CŨ: bán hết AAPL/PG/WMT, chuyển toàn bộ sang 4 ETF giữ dài hạn (Hogan duyệt)
+
+- **Quyết định Hogan:** YES — bán hết cổ phiếu lẻ, dùng toàn bộ tiền mặt mua 4 ETF, giữ lâu dài, không theo dõi thường xuyên; dừng day trade và mọi routine; giữ kết nối MCP để hỏi khi cần. Đã tắt nạp $300/tháng.
+- **Hủy stop dự phòng:** AAPL `6aeb4121`, PG `6ad108b4`, WMT `6ad108b6`.
+- **Bán (market, khớp hết):** AAPL 1,484973cp @ $337,6239; PG 3,416927cp @ $172,97; WMT 4,545415cp @ $123,36; MSFT 0,001980cp @ $459,05; TXN 0,009648cp @ $284,583. Lãi đã chốt hôm nay: **+$161,89**.
+- **Mua (market, khớp hết, tổng $3.840):** VOO $1.920 = 2,875245cp @ $667,769; VXUS $768 = 9,887351cp @ $77,675; SCHD $576 = 16,654619cp @ $34,585; VB $576 = 2,059459cp @ $279,685.
+- **Vị thế cuối:** VOO 4,035245cp; VXUS 19,437430cp; SCHD 31,799839cp; VB 3,802605cp. Tiền mặt $3,53. Tổng tài khoản **$6.372,96**. Không còn lệnh stop nào.
+- **Lãi/lỗ đã chốt cả năm 2026:** −$628,61 + $161,89 = **−$466,72**.
+- `CLAUDE.md` và `/daytrade` đã đánh dấu dừng.

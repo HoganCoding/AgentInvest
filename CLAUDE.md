@@ -1,5 +1,13 @@
 # Chiến lược đầu tư — Robinhood Agentic Trading
 
+## ⛔ TRẠNG THÁI HIỆN HÀNH (Hogan duyệt 2026-12-31) — THAY THẾ TOÀN BỘ các mục bên dưới
+- **Chiến lược cũ đã dừng:** không còn core-10, sandbox, day trade, stop-loss hay review hàng tháng. Các mục phía dưới (trừ "Ngôn ngữ" và "Ghi log") chỉ giữ làm lịch sử, KHÔNG áp dụng.
+- **Danh mục:** chỉ 4 ETF giữ dài hạn — VOO, VXUS, SCHD, VB. Không đặt stop-loss, không đề xuất mua bán ngắn hạn. DRIP làm số lượng tăng nhẹ là bình thường.
+- **Phiên tự động/routine/loop đọc file này: DỪNG NGAY.** Không giao dịch, không đề xuất, không ghi log, không gửi PushNotification.
+- **Chỉ kiểm tra khi Hogan hỏi.** Kết nối Robinhood MCP được giữ lại cho việc này.
+- **Không còn quyền tự đặt lệnh nào.** Mọi lệnh mua/bán/hủy đều cần Hogan duyệt trong phiên tương tác.
+- Khoản nạp tự động $300/tháng đã tắt (Hogan xác nhận 2026-12-31).
+
 ## Nguyên tắc bắt buộc
 - CHỈ ĐỀ XUẤT lệnh, KHÔNG tự động đặt lệnh nếu chưa qua preview/duyệt của tôi.
 - Mọi đề xuất phải giải thích rõ lý do (phân tích kỹ thuật, tin tức, sentiment, fundamentals).

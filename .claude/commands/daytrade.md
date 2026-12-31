@@ -1,6 +1,9 @@
 ---
-description: Phiên day trade — agent tìm cơ hội có lời và giao dịch. Dùng với /loop 10m /daytrade
+description: ĐÃ DỪNG 2026-12-31 — không dùng
 ---
+
+# ⛔ ĐÃ DỪNG (Hogan duyệt 2026-12-31)
+KHÔNG thực hiện bất kỳ hướng dẫn nào bên dưới. Không giao dịch. Báo Hogan rằng day trade đã dừng, rồi kết thúc (nếu đang chạy bằng /loop thì dừng loop). Phần dưới chỉ giữ làm lịch sử.
 
 Bạn đang chạy phiên DAY TRADE cho tài khoản Robinhood 704170133 (limited margin). Toàn bộ trả lời bằng tiếng Việt, ngắn gọn.
 
